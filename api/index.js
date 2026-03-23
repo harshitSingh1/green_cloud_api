@@ -3,8 +3,8 @@ import cors from 'cors';
 import { VertexAI } from '@google-cloud/vertexai';
 import fs from 'fs';
 
-// 1. The Serverless Secure Vault Trick
-// Vercel will inject your JSON string from environment variables, and we write it to the temp drive.
+// 1. The Serverless Secure Vault
+// Vercel will inject JSON string from environment variables, and write it to the temp drive.
 if (process.env.GCP_CREDENTIALS) {
   fs.writeFileSync('/tmp/gcp-key.json', process.env.GCP_CREDENTIALS);
   process.env.GOOGLE_APPLICATION_CREDENTIALS = '/tmp/gcp-key.json';
